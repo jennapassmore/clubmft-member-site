@@ -1315,6 +1315,59 @@ nav.bottom a[data-p=reset].on,.nav.card a[data-p=reset].on{outline:0;box-shadow:
 .community .msg .msgrow>div:last-child{flex:1;min-width:0}
 .community .msg .bubble{display:block;width:auto;max-width:none;background:var(--white)}
 #main .wkmeta .wktxt h2,#main .wkmeta .wktxt h2 .wktitle{font-family:"Red Hat Display",sans-serif;font-weight:800;letter-spacing:-.01em}
+/* journal, conversation cards and Rooting card: one purple palette every month, only the picture changes */
+.art .ain{--accent:#6E4F91;--box:#EBE2FA}.art.t-midnight .ain{--accent:var(--lilac);--box:rgba(255,255,255,.14)}
+.art.t-petal .ain{--bg:#EDE4FB;--box:rgba(255,255,255,.6)}.art.t-lilac .ain{--box:rgba(255,255,255,.6)}
+.art .sprout path[fill="var(--sunshine)"]{fill:#C4ABE6}.art .sprout path[fill="var(--lipstick)"]{fill:#9A7CBB}
+.art .astk{filter:grayscale(1) sepia(1) hue-rotate(220deg) saturate(1.5)}
+/* journal: white for printing, purple and red type, line-only picture */
+.art.page .ain,.art.page.t-midnight .ain,.art.page.t-paper .ain{--bg:#fff;--ink:var(--midnight);--accent:var(--red);background:#fff;color:var(--midnight)}
+.art.page{box-shadow:0 0 0 1px rgba(68,48,85,.16),0 6px 16px rgba(68,48,85,.08)}
+.art.page .aeye,.art.page .asub{color:var(--red)}.art.page .ah{color:var(--midnight)}
+.art.page .sprout,.art.page.t-midnight .sprout{color:var(--midnight)}.art.page .sprout path{fill:none!important}
+.art.page .astk{display:none}
+/* journal: outlined writing boxes to save ink, lilac picture */
+.art.page .abox,.art.page .aclub,.art.page .aclub.white{background:none;border:1px solid #B9A3DC}
+.art.page .sprout,.art.page.t-midnight .sprout{color:var(--midnight)}
+.art.page .asub{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800}.art.page .sprout path{stroke-width:5}
+/* conversation cards: the red logo, no stickers */
+.art .clogo{flex:none;width:30cqw;aspect-ratio:2000/1296;background:var(--red);-webkit-mask:var(--img-logo) center/contain no-repeat;mask:var(--img-logo) center/contain no-repeat}
+.art .cmonth{font-family:"Red Hat Display",system-ui,sans-serif;font-weight:800;font-size:1.1em;color:inherit}
+/* theme card: laid out like the conversation cards, with one big line-only picture */
+.art.theme .sprout{color:var(--midnight);display:block;width:82%;flex:1 1 0;min-height:0;margin:auto}
+.art.theme .sprout path{fill:none!important}
+.art.theme.awall .ah{margin:0;text-align:center}.art.theme.awall .sprout{width:100%;padding:0 4%;box-sizing:border-box;margin:auto}
+.art.theme.awall .ain{background:linear-gradient(180deg,#FDE6BC 0%,#F9D6DE 45%,#EBCBEE 70%,#D6C0F6 100%)}
+/* screensaver: mantra first, picture second, logo last. The top is left clear for the phone clock */
+.art.theme.awall .ain{display:flex;flex-direction:column;align-items:center}
+.art.theme.awall .ah{order:1;margin:auto 0 0;font-size:3.1em;line-height:1.05;text-align:center}
+.art.theme.awall .sprout{order:2;flex:none;width:38%;height:auto;padding:0;margin:1.6em auto auto;opacity:.55}
+.art.theme.awall .clogo{order:3;width:17cqw}
+.art.theme.awall .cmonth{order:4;font-size:.85em;opacity:.75;margin-top:.5em}
+/* screensaver: soft glows, paper grain, and roots that run the width of the screen */
+.art.theme.awall .ain{position:relative;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .27 0 0 0 0 .19 0 0 0 0 .33 0 0 0 .16 0'/></filter><rect width='140' height='140' filter='url(%23n)'/></svg>"),radial-gradient(90% 50% at 95% 4%,#FBD492 0%,rgba(251,212,146,0) 100%),radial-gradient(95% 55% at 0% 45%,#F7C3E2 0%,rgba(247,195,226,0) 100%),radial-gradient(120% 60% at 70% 100%,#C9B0F2 0%,rgba(201,176,242,0) 100%),#FBEBDD}
+.art.theme.awall .leaves,.art.theme.awall .rootlets{flex:none;position:relative;color:var(--midnight);width:34%;height:auto;display:block;overflow:visible}
+.art.theme.awall .leaves{order:1;margin:26% 0 0}
+.art.theme.awall .ah{order:2;position:relative;margin:.15em 0}
+.art.theme.awall .rootlets{order:3}
+.art.theme.awall .clogo{order:4;position:relative;margin-top:auto}.art.theme.awall .cmonth{order:5;position:relative}
+.art.theme.awall .sprout{order:1;flex:none;display:block;width:24%;height:auto;margin:auto 0 0;padding:0;opacity:1;position:relative}
+.art.theme.awall .sprout path{stroke-width:7}
+.art.theme.awall .ah{order:2;margin:.35em 0 0}
+.art.theme.awall .clogo{order:4;margin-top:auto;margin-bottom:.6em}
+/* print card: the screensaver lockup on white, outlined lines to save ink */
+.art.theme.aprint .ain{background:#fff;display:flex;flex-direction:column;align-items:stretch}
+.art.theme.aprint .sprout{flex:none;display:block;width:24%;height:auto;margin:2% auto 0;padding:0}
+.art.theme.aprint .sprout path{stroke-width:7}
+.art.theme.aprint .ah{margin:.35em 0 0;text-align:center;font-size:2.1em;line-height:1.08}
+.art.theme.aprint .aeye{margin-top:auto;text-align:center;color:var(--midnight)}
+.art.theme.aprint .abox{background:none;border:1px solid #B9A3DC}
+.art.theme.aprint .clogo{align-self:center;width:17cqw;margin-top:auto}
+.art.theme.aprint .alead{text-align:center;margin-top:.6em}
+.art.theme.awall .ain{padding-bottom:1.2em}.art.theme.awall .clogo{margin-top:2.4em;margin-bottom:0}
+/* resource icons: one plain lilac tile, so they don't compete with the card gradients */
+#main .kitpic.kitsvg,#main .fpic[class*="kg"],#main .kfico[class*="kg"]{background:var(--lilac)}
+#main .fpic[class*="kg"] svg{stroke:var(--midnight);color:var(--midnight);filter:none}
 </style>
 </head>
 <body>
@@ -1631,9 +1684,9 @@ const journalArt=()=>[
  art('page','t-midnight',`<div class="ah">Before you go.</div><p>This journal is a practice, not therapy. It’s here to help you notice, remember and choose, gently and at your own pace.</p><p>If something here brings up more than you want to carry alone, that’s information, not failure. Reach out to someone you trust, or to a therapist.</p><div class="aclub white"><div class="aeye">For hard moments, not emergencies</div>In crisis, call or text 988, or call 911. Pregnant or postpartum and struggling? The National Maternal Mental Health Hotline is there 24/7: 1-833-TLC-MAMA (1-833-852-6262).</div>${sprout}<div class="alogo">CLUB MFT</div><div class="anote mid">A practice, not a program. The thing you do every week to feel like yourself again.<br>© Moms Feelin’ Themselves®</div>`)
 ].join('');
 const CARDART={1:['t-lilac','What made you say yes to this, right now?','Tell another mom your answer. Then ask her the same question.','smiley-sunshine'],2:['t-petal','When did you feel most like yourself as a kid or a teen?','Go way back. Where were you? What were you doing? Who were you with?','daisy-lipstick'],3:['t-midnight','What gets in the way of the things that root you?','Name it out loud. Chances are, someone here gets it.','heart-running-lilac'],4:['t-paper','What’s one small thing you’re planting for yourself in January?','Say it out loud, so we can cheer you on.','mom-joy-sunshine']};
-const convoArt=n=>{const [tone,q,sub,st]=CARDART[n];return art('story',tone,`<div class="aeye">CLUB MFT · Rooting</div><div class="anote">Conversation card · Week ${n} of 4</div>${artStk(st,'corner')}<div class="ah">${q}</div><div class="alead">${sub}</div><div class="aanswer">My answer</div><div class="anote">@momsfeelinthemselves · #ClubMFT</div><div class="alogo">CLUB MFT</div>`);};
-const wallArt=()=>art('story','t-midnight awall',`${sprout}${artStk('daisy-lipstick','s2')}<div class="aeye">Reminder to self</div><div class="ah">Choose ONE small root today.</div><div class="alead">Small, everyday ways to choose myself. Not big, theatrical, unsustainable wellness routines.</div><div class="anote">CLUB MFT · December · Rooting</div>`);
-const fridgeArt=()=>art('fridge','t-paper',`<div class="aeye">Reminder to self</div><div class="ah">Choose ONE small root today.</div><div class="alead">Small, everyday ways to choose myself. Not big, theatrical, unsustainable wellness routines.</div><div class="aeye">My small roots this month</div>${[1,2,3,4].map(n=>`<div class="atick"><i></i><b>Week ${n}</b>${aBox(1)}</div>`).join('')}${sprout}<div class="anote">CLUB MFT · December · Rooting</div>`);
+const convoArt=n=>{const [tone,q,sub,st]=CARDART[n];return art('story',tone,`<div class="clogo" role="img" aria-label="CLUB MFT"></div><div class="cmonth">December · Rooting</div><div class="anote">Conversation card · Week ${n} of 4</div><div class="ah">${q}</div><div class="alead">${sub}</div><div class="aanswer">My answer</div><div class="anote">@momsfeelinthemselves · #ClubMFT</div>`);};
+const wallArt=()=>art('story','t-paper theme awall',`${sprout}<div class="ah">Choose one small root today.</div><div class="clogo" role="img" aria-label="CLUB MFT"></div>`);
+const fridgeArt=()=>art('fridge','t-paper theme aprint',`${sprout}<div class="ah">Choose one small root today.</div><div class="alead">Small, everyday ways to choose myself. Not big, theatrical, unsustainable wellness routines.</div><div class="aeye">My small roots this month</div>${[1,2,3,4].map(n=>`<div class="atick"><i></i><b>Week ${n}</b>${aBox(1)}</div>`).join('')}<div class="clogo" role="img" aria-label="CLUB MFT"></div>`);
 const kitShow=t=>t==="Feelin' Journal"?`<div class="kitshow">${journalArt()}</div>`:t==='Conversation Cards'?`<div class="kitshow tall">${[4,3,2,1].map(convoArt).join('')}</div>`:t==='Rooting card'?`<div class="kitshow tall">${wallArt()}${fridgeArt()}</div>`:'';
 const kitLink={"Feelin' Journal":[KITU+'Feelin-Journal-December-Rooting.pdf','Download'],'Conversation Cards':[KITCARD(4),'Get this week’s card'],'Rooting card':[KITWALL,'Download']};
 // Elizabeth's instructions from the live resources page, cut to the essentials
